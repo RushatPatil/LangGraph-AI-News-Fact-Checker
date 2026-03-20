@@ -1,0 +1,45 @@
+# Environment variables (CRITICAL - Contains API keys)
+.env
+.env.local
+.env.*.local
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Database files
+chroma_db/
+*.sqlite3
+*.db
+
+# Logs
+*.log
+debug.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python distribution
+*.egg-info/
+dist/
+build/
+*.egg
+
+# MCP
+uv.lock
+
+# OS
+.DS_Store
+Thumbs.db
