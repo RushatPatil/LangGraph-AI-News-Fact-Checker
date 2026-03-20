@@ -1,0 +1,81 @@
+
+<div id="diagram" style="padding:20px;"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'dark',
+  flowchart: { curve: 'basis', padding: 20, nodeSpacing: 60, rankSpacing: 70 },
+  themeVariables: {
+    darkMode: true,
+    background: '#0c0c12',
+    mainBkg: '#0c0c12',
+    nodeBorder: '#444',
+    clusterBkg: '#0e0e1a',
+    titleColor: '#fff',
+    edgeLabelBackground: '#1a1a2a',
+    lineColor: '#666',
+    primaryColor: '#1a1a2e',
+    primaryTextColor: '#e0e0ff',
+    primaryBorderColor: '#7B4FE8',
+    secondaryColor: '#0e1e30',
+    tertiaryColor: '#0e1a10',
+    fontFamily: '"Segoe UI", Arial, sans-serif',
+    fontSize: '14px',
+  }
+});
+
+const graph = `flowchart TD
+    START([🟢 START\\nNew claim submitted])
+    START --> MEM
+
+    MEM["🔍 memory_agent\\nQuery ChromaDB · similarity ≥ 0.85"]
+    MEM --> SC{Cache hit?}
+
+    SC -->|"✅ HIT\\nSimilar claim found"| HCA
+    SC -->|"❌ MISS\\nNo match"| CD
+
+    HCA["👤 human_check_agent\\n⏸ INTERRUPT — awaits user input"]
+    HCA -->|"yes — use cache"| END1([🔴 END\\nReturn cached result])
+    HCA -->|"no — run fresh"| CD
+
+    CD["⚡ claim_decomposer  ASYNC\\nDecompose → 3 Tavily + 3 Wikipedia queries\\nExecute web_search via MCP tool"]
+
+    CD --> BD & RD
+
+    BD["🔴 bias_detector\\nScore each source 0–10 for bias"]
+    RD["🟢 relevance_detector\\nScore each source 0–10 for relevance"]
+
+    BD --> MN
+    RD --> MN
+
+    MN["⚙️ merger_node\\nJoin parallel branches · aggregate scores"]
+    MN --> QC{Scores OK?}
+
+    QC -->|"🔁 bias>5 or rel<5\\nretries < 3"| CD
+    QC -->|"✅ Scores acceptable"| RG
+    QC -->|"🛑 retries ≥ 3"| END2([🔴 END\\nMax retries hit])
+
+    RG["📄 report_generator\\nVerdict · Confidence · Evidence analysis\\nStore result → ChromaDB"]
+    RG --> END3([🔴 END\\nfinal_report returned])
+
+    style START fill:#0d2018,stroke:#1D9E75,color:#7effc4
+    style MEM fill:#13102a,stroke:#7B4FE8,color:#d0ccff
+    style SC fill:#1a1a2e,stroke:#7B4FE8,color:#c9c4ff
+    style HCA fill:#1e1500,stroke:#FF8C00,color:#ffd090
+    style CD fill:#0e1e34,stroke:#378ADD,color:#90c8ff
+    style BD fill:#200e0e,stroke:#FF4444,color:#ffaaaa
+    style RD fill:#0a1c18,stroke:#1D9E75,color:#7effc4
+    style MN fill:#161616,stroke:#555555,color:#aaaaaa
+    style QC fill:#1a1a2e,stroke:#EF9F27,color:#ffc044
+    style RG fill:#0e1c0a,stroke:#639922,color:#c0f070
+    style END1 fill:#1e0c18,stroke:#D4537E,color:#ffaacc
+    style END2 fill:#1e0c18,stroke:#D4537E,color:#ffaacc
+    style END3 fill:#1e0c18,stroke:#D4537E,color:#ffaacc
+`;
+
+const { svg } = await mermaid.render('fc', graph);
+document.getElementById('diagram').innerHTML = svg;
+</script>

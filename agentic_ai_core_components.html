@@ -1,0 +1,169 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0c0c12;font-family:'Segoe UI',Arial,sans-serif;padding:24px;}
+.wrap{max-width:680px;margin:0 auto;}
+
+.headline{text-align:center;margin-bottom:28px;}
+.headline h1{color:#fff;font-size:20px;font-weight:800;letter-spacing:0.3px;}
+.headline p{color:#555;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-top:5px;}
+
+/* Center hub */
+.hub-wrap{display:flex;justify-content:center;margin-bottom:28px;position:relative;}
+.hub{width:110px;height:110px;border-radius:50%;background:#1a1a2e;border:2.5px solid #7B6FDD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;z-index:2;}
+.hub svg{width:32px;height:32px;fill:#a099ee;}
+.hub-label{color:#c9c4ff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.hub-sub{color:#7B6FDD;font-size:9px;letter-spacing:0.5px;}
+
+/* Pulse ring */
+.hub::before{content:'';position:absolute;width:130px;height:130px;border-radius:50%;border:1.5px solid #7B6FDD;opacity:0.2;animation:pulse 2.4s ease-in-out infinite;}
+.hub::after{content:'';position:absolute;width:154px;height:154px;border-radius:50%;border:1px solid #7B6FDD;opacity:0.08;animation:pulse 2.4s ease-in-out infinite 0.6s;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:0.18;}50%{transform:scale(1.05);opacity:0.32;}}
+
+/* Component grid */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+.card{border-radius:14px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+
+/* Colors per card */
+.c-prompt{background:#16101e;border:1px solid #7B4FE8;}
+.c-prompt::before{background:linear-gradient(90deg,#7B4FE8,#b07fff);}
+
+.c-llm{background:#10141e;border:1px solid #378ADD;}
+.c-llm::before{background:linear-gradient(90deg,#378ADD,#70b8ff);}
+
+.c-tools{background:#111e14;border:1px solid #1D9E75;}
+.c-tools::before{background:linear-gradient(90deg,#1D9E75,#4ecfa0);}
+
+.c-guard{background:#1e1108;border:1px solid #FF8C00;}
+.c-guard::before{background:linear-gradient(90deg,#FF8C00,#ffb84d);}
+
+.c-memory{background:#1e0e14;border:1px solid #D4537E;}
+.c-memory::before{background:linear-gradient(90deg,#D4537E,#ff85b0);}
+
+.c-orch{background:#10101e;border:1px solid #EF9F27;}
+.c-orch::before{background:linear-gradient(90deg,#EF9F27,#ffd066);}
+
+.card-head{display:flex;align-items:center;gap:10px;}
+.icon-box{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.icon-box svg{width:22px;height:22px;}
+
+.c-prompt .icon-box{background:#2a1a40;}
+.c-prompt .icon-box svg{fill:#b07fff;}
+.c-llm .icon-box{background:#0e1e36;}
+.c-llm .icon-box svg{fill:#70b8ff;}
+.c-tools .icon-box{background:#0a2018;}
+.c-tools .icon-box svg{fill:#4ecfa0;}
+.c-guard .icon-box{background:#2a1800;}
+.c-guard .icon-box svg{fill:#ffb84d;}
+.c-memory .icon-box{background:#2a0e1a;}
+.c-memory .icon-box svg{fill:#ff85b0;}
+.c-orch .icon-box{background:#1e1800;}
+.c-orch .icon-box svg{fill:#ffd066;}
+
+.card-title{font-size:15px;font-weight:800;color:#f0f0f0;}
+.card-desc{font-size:11.5px;color:#888;line-height:1.55;}
+
+.pill{display:inline-block;font-size:9.5px;font-weight:700;border-radius:20px;padding:3px 9px;margin-top:2px;}
+.c-prompt .pill{background:#2a1a40;color:#b07fff;}
+.c-llm .pill{background:#0e1e36;color:#70b8ff;}
+.c-tools .pill{background:#0a2018;color:#4ecfa0;}
+.c-guard .pill{background:#2a1800;color:#ffb84d;}
+.c-memory .pill{background:#2a0e1a;color:#ff85b0;}
+.c-orch .pill{background:#1e1800;color:#ffd066;}
+</style>
+
+<div class="wrap">
+
+  <div class="headline">
+    <h1>Core Components of Any Agentic AI System</h1>
+    <p>framework-agnostic building blocks</p>
+  </div>
+
+  <!-- Hub -->
+  <div class="hub-wrap">
+    <div class="hub">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span class="hub-label">Agentic AI</span>
+      <span class="hub-sub">System</span>
+    </div>
+  </div>
+
+  <!-- 6 Cards -->
+  <div class="grid">
+
+    <!-- Prompts -->
+    <div class="card c-prompt">
+      <div class="card-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+        </div>
+        <span class="card-title">Prompts</span>
+      </div>
+      <p class="card-desc">Instructions that define agent behavior, persona, goals &amp; constraints.</p>
+      <span class="pill">System · User · Few-shot</span>
+    </div>
+
+    <!-- LLMs -->
+    <div class="card c-llm">
+      <div class="card-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 3.5-2 6.6-5 8.2V21H8v-1.8C5 17.6 3 14.5 3 11a9 9 0 0 1 9-9zm0 2a7 7 0 0 0-7 7c0 2.8 1.6 5.2 4 6.4V19h6v-1.6c2.4-1.2 4-3.6 4-6.4a7 7 0 0 0-7-7z"/></svg>
+        </div>
+        <span class="card-title">LLMs</span>
+      </div>
+      <p class="card-desc">The reasoning engine. Understands context, plans steps &amp; generates responses.</p>
+      <span class="pill">Brain of the Agent</span>
+    </div>
+
+    <!-- Tools -->
+    <div class="card c-tools">
+      <div class="card-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+        </div>
+        <span class="card-title">Tools</span>
+      </div>
+      <p class="card-desc">APIs, functions &amp; services the agent can call to act on the world.</p>
+      <span class="pill">Search · Code · DB · APIs</span>
+    </div>
+
+    <!-- Guardrails -->
+    <div class="card c-guard">
+      <div class="card-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.86-2.61 7.5-6 8.93C8.61 18.5 6 14.86 6 11V7.67L12 5z"/></svg>
+        </div>
+        <span class="card-title">Guardrails</span>
+      </div>
+      <p class="card-desc">Safety rules &amp; filters that keep the agent within safe, intended boundaries.</p>
+      <span class="pill">Input · Output · Policy</span>
+    </div>
+
+    <!-- Memory -->
+    <div class="card c-memory">
+      <div class="card-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        </div>
+        <span class="card-title">Memory</span>
+      </div>
+      <p class="card-desc">Stores context across steps — short-term for now, long-term for later.</p>
+      <span class="pill">In-context · Vector · Cache</span>
+    </div>
+
+    <!-- Orchestration -->
+    <div class="card c-orch">
+      <div class="card-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <span class="card-title">Orchestration</span>
+      </div>
+      <p class="card-desc">The control layer — routes tasks, manages agent loops &amp; coordinates flow.</p>
+      <span class="pill">Planner · Router · Loop</span>
+    </div>
+
+  </div>
+</div>
